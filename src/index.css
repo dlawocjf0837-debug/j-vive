@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .neon-text-cyan {
+    color: #00ffff;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+  }
+
+  .neon-text-green {
+    color: #39ff14;
+    text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+  }
+
+  .neon-button-cyan {
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.4), inset 0 0 6px rgba(0, 255, 255, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .neon-button-cyan:hover {
+    box-shadow: 0 0 16px rgba(0, 255, 255, 0.6), inset 0 0 12px rgba(0, 255, 255, 0.3);
+    background: rgba(0, 255, 255, 0.1);
+  }
+
+  .neon-button-green {
+    box-shadow: 0 0 8px rgba(57, 255, 20, 0.4), inset 0 0 6px rgba(57, 255, 20, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .neon-button-green:hover {
+    box-shadow: 0 0 16px rgba(57, 255, 20, 0.6), inset 0 0 12px rgba(57, 255, 20, 0.3);
+    background: rgba(57, 255, 20, 0.1);
+  }
+
+  .glass-card {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 255, 255, 0.05);
+  }
+
+  body {
+    @apply text-gray-200;
+    line-height: 1.6;
+  }
+}
