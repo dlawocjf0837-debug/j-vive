@@ -6,7 +6,7 @@ import { Users, Activity, Trophy, ClipboardCheck, X, ChevronLeft, ChevronRight, 
 const solutions = [
   {
     id: 1,
-    icon: <Activity className="w-8 h-8 text-cyan-400" />,
+    icon: <Activity className="w-10 h-10 text-cyan-400" />,
     title: '스마트 배구 수업',
     shortDesc: 'AI 모션 분석 & 태블릿 점수판',
     fullDesc: '복잡한 배구 기록지 대신 태블릿 터치 한 번으로 득점, 공격 성공률을 기록합니다. 수업 후 학생들에게 자신의 경기 영상을 데이터와 함께 제공하세요. 학생들은 자신의 폼을 AI로 분석받고 더 빠르게 성장할 수 있습니다.',
@@ -16,7 +16,7 @@ const solutions = [
   },
   {
     id: 2,
-    icon: <Trophy className="w-8 h-8 text-cyan-400" />,
+    icon: <Trophy className="w-10 h-10 text-cyan-400" />,
     title: '체육대회 매니저',
     shortDesc: '복잡한 대진표 & 점수 집계 자동화',
     fullDesc: '종이 대진표는 이제 그만! 클릭 한 번으로 토너먼트 대진표를 완성하고, 실시간으로 반별 점수를 집계하여 운동장 전광판에 띄울 수 있습니다. 학부모님들도 실시간으로 점수를 확인할 수 있습니다.',
@@ -26,7 +26,7 @@ const solutions = [
   },
   {
     id: 3,
-    icon: <ClipboardCheck className="w-8 h-8 text-yellow-400" />, // 준비중이라 노란색 아이콘
+    icon: <ClipboardCheck className="w-10 h-10 text-yellow-400" />, // 준비중이라 노란색 아이콘
     title: '학교 스포츠클럽 배구',
     shortDesc: '🚧 프로그램 개발 중',
     fullDesc: '현재 학교 스포츠클럽 활성화를 위한 전용 배구 프로그램을 열심히 개발하고 있습니다! 리그전 관리부터 선수 기록 관리까지, 더 완벽한 모습으로 찾아뵙겠습니다. 조금만 기다려주세요!',
@@ -36,7 +36,7 @@ const solutions = [
   },
   {
     id: 4,
-    icon: <Users className="w-8 h-8 text-yellow-400" />,
+    icon: <Users className="w-10 h-10 text-yellow-400" />,
     title: '🚧 서비스 기획 중',
     shortDesc: '🚧 서비스 기획 중',
     fullDesc: '또, 새로운 종목의 프로그램을 기획 중입니다. 선생님들의 체육 수업을 도울 재미있는 기능을 기획 중이니 기대해 주세요!',
@@ -50,6 +50,16 @@ export function Features() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
+  // ⭐ [최적화] 이미지 미리 로딩하기 (Preload)
+  useEffect(() => {
+    solutions.forEach((solution) => {
+      solution.images.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    });
+  }, []);
+  
   useEffect(() => {
     if (selectedId) setCurrentImageIndex(0);
   }, [selectedId]);
@@ -83,10 +93,10 @@ export function Features() {
         
         {/* 제목 섹션 */}
         <div className="text-center mb-16 mx-auto max-w-4xl">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
+          <h2 className="text-5xl md:text-6xl font-bold mb-6 text-white">
             J-IVE <span className="text-cyan-400">솔루션</span>
           </h2>
-          <p className="text-xl text-gray-400">
+          <p className="text-2xl text-gray-400 leading-relaxed">
             수업부터 체육대회, 스포츠클럽까지.<br/>
             학교 체육의 모든 순간을 데이터로 혁신합니다.
           </p>
@@ -98,7 +108,7 @@ export function Features() {
             <motion.div
               key={item.id}
               onClick={() => setSelectedId(item.id)}
-              className={`min-w-[300px] md:min-w-[350px] bg-gray-900 rounded-2xl overflow-hidden cursor-pointer border relative group snap-center ${
+              className={`min-w-[320px] md:min-w-[380px] bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group snap-center ${
                 item.tags.includes('개발중') || item.tags.includes('준비중') 
                   ? 'border-yellow-500/30 hover:border-yellow-400' 
                   : 'border-gray-800 hover:border-cyan-500/50'
@@ -106,7 +116,7 @@ export function Features() {
               whileHover={{ y: -5 }}
               transition={{ duration: 0.2 }}
             >
-              <div className="h-48 overflow-hidden relative">
+              <div className="h-56 overflow-hidden relative">
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent z-10" />
                 <img 
                   src={item.images[0]} 
@@ -137,9 +147,9 @@ export function Features() {
                   }`}>
                     {item.icon}
                   </div>
-                  <h3 className="text-xl font-bold text-white">{item.title}</h3>
+                  <h3 className="text-2xl font-bold text-white">{item.title}</h3>
                 </div>
-                <p className="text-gray-400 text-sm">{item.shortDesc}</p>
+                <p className="text-gray-400 text-base">{item.shortDesc}</p>
               </div>
             </motion.div>
           ))}
@@ -162,7 +172,7 @@ export function Features() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ duration: 0.3 }}
-                className="w-full max-w-3xl bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border border-gray-700 relative z-10 max-h-[90vh] flex flex-col"
+                className="w-full max-w-4xl bg-gray-900 rounded-3xl overflow-hidden shadow-2xl border border-gray-700 relative z-10 max-h-[90vh] flex flex-col"
               >
                 <button 
                   onClick={() => setSelectedId(null)}
@@ -172,7 +182,7 @@ export function Features() {
                 </button>
 
                 {/* 갤러리 섹션 */}
-                <div className="h-64 md:h-96 relative flex-shrink-0 bg-black">
+                <div className="h-64 md:h-[450px] relative flex-shrink-0 bg-black">
                   <img 
                     src={selectedItem.images[currentImageIndex]} 
                     alt="Gallery" 
@@ -216,20 +226,20 @@ export function Features() {
                         {selectedItem.icon}
                       </div>
                       <div>
-                        <h3 className="text-3xl font-bold text-white">{selectedItem.title}</h3>
-                        <p className={`font-medium ${
+                        <h3 className="text-3xl md:text-4xl font-bold text-white mb-2">{selectedItem.title}</h3>
+                        <p className={`text-xl font-medium ${
                           selectedItem.tags.includes('개발중') ? 'text-yellow-400' : 'text-cyan-400'
                         }`}>{selectedItem.shortDesc}</p>
                       </div>
                   </div>
 
-                  <p className="text-gray-300 text-lg leading-relaxed mb-8">
+                  <p className="text-gray-300 text-xl leading-loose mb-8 whitespace-pre-line break-keep">
                     {selectedItem.fullDesc}
                   </p>
 
                   <div className="flex flex-wrap gap-2">
                     {selectedItem.tags.map(tag => (
-                      <span key={tag} className="px-3 py-1 bg-gray-800 text-gray-400 rounded-full text-sm border border-gray-700">
+                      <span key={tag} className="px-4 py-1.5 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">
                         #{tag}
                       </span>
                     ))}
