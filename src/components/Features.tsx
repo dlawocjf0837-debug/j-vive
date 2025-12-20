@@ -104,11 +104,11 @@ export function Features() {
 
         {/* 가로 스크롤 카드 섹션 */}
         <div className="flex overflow-x-auto pb-12 gap-8 snap-x hide-scrollbar px-8 md:justify-center">
-          {solutions.map((item) => (
+          {solutions.map((item, index) => (
             <motion.div
               key={item.id}
               onClick={() => setSelectedId(item.id)}
-              className={`min-w-[320px] md:min-w-[380px] bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group snap-center ${
+              className={`min-w-[320px] md:min-w-[380px] ${index === 0 ? 'ml-6' : ''} bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group snap-center ${
                 item.tags.includes('개발중') || item.tags.includes('준비중') 
                   ? 'border-yellow-500/30 hover:border-yellow-400' 
                   : 'border-gray-800 hover:border-cyan-500/50'
