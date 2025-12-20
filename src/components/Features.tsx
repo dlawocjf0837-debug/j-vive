@@ -106,7 +106,7 @@ export function Features() {
         <div className="flex overflow-x-auto pb-12 gap-8 snap-x hide-scrollbar -mx-6 px-6">
           
           {/* 1. [왼쪽 경호원] 시작 부분 공간 확보 (필수!) */}
-          <div className="w-8 shrink-0" />
+          <div className="w-16 shrink-0" />
 
           {solutions.map((item, index) => (
             <motion.div
@@ -158,7 +158,7 @@ export function Features() {
           ))}
 
           {/* 3. [오른쪽 경호원] 끝 부분 공간 확보 (필수!) */}
-          <div className="w-8 shrink-0" />
+          <div className="w-16 shrink-0" />
 
         </div>
 
