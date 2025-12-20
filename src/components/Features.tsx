@@ -1,142 +1,72 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Users, TrendingUp, BarChart3, Target, X } from 'lucide-react';
+import React from 'react';
+import { Users, Activity, BarChart3, ClipboardCheck } from 'lucide-react';
 
 const features = [
   {
-    icon: <Users className="w-10 h-10" />,
-    titleKo: 'AI 팀 빌딩',
-    desc: '실력 기반 자동 균형 편성',
-    color: 'from-cyan-500 to-blue-500',
+    icon: <Users className="w-8 h-8 text-cyan-400" />,
+    title: 'AI 팀 빌딩 & 대진표',
+    desc: '학생들의 실력 데이터를 분석해 가장 공정한 팀을 1초 만에 편성합니다. 체육대회 토너먼트 대진표도 클릭 한 번으로 완성하세요.',
+    image: '/class_a.jpg' // public 폴더에 있는 사진 이름으로 바꾸세요!
   },
   {
-    icon: <TrendingUp className="w-10 h-10" />,
-    titleKo: '실시간 점수 기록',
-    desc: '득점, 공격 성공률 즉시 확인',
-    color: 'from-green-500 to-cyan-500',
+    icon: <Activity className="w-8 h-8 text-cyan-400" />,
+    title: '실시간 점수 기록판',
+    desc: '태블릿 터치 한 번으로 득점, 공격 성공률을 기록합니다. 복잡한 배구 기록지 대신 직관적인 UI를 사용해보세요.',
+    image: '/photo1.jpg' // 사진 이름 변경
   },
   {
-    icon: <BarChart3 className="w-10 h-10" />,
-    titleKo: '데이터 시각화',
-    desc: '직관적인 차트와 대시보드',
-    color: 'from-purple-500 to-pink-500',
+    icon: <BarChart3 className="w-8 h-8 text-cyan-400" />,
+    title: '데이터 시각화',
+    desc: '우리 반의 경기 데이터를 프로 스포츠 중계처럼 멋진 차트로 보여줍니다. 학생들에게 자신의 활약상을 데이터로 증명해주세요.',
+    image: '/class_a.jpg' // 사진 이름 변경
   },
   {
-    icon: <Target className="w-10 h-10" />,
-    titleKo: '학생 관리 및 피드백',
-    desc: '개인별 포트폴리오 자동 생성',
-    color: 'from-yellow-500 to-orange-500',
-  },
+    icon: <ClipboardCheck className="w-8 h-8 text-cyan-400" />,
+    title: '학생 관리 & 피드백',
+    desc: '수업 태도부터 경기 기록까지 개인별 포트폴리오가 자동으로 생성됩니다. 생기부 작성 시간이 절반으로 줄어듭니다.',
+    image: '/photo1.jpg' // 사진 이름 변경
+  }
 ];
 
 export function Features() {
-  const [selectedFeature, setSelectedFeature] = useState<number | null>(null);
-
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
-    transition: { duration: 0.6 },
-  };
-
-  const staggerContainer = {
-    initial: {},
-    whileInView: { transition: { staggerChildren: 0.2 } },
-    viewport: { once: true },
-  };
-
   return (
-    <>
-      <section id="features" className="py-24 px-6">
-        <div className="container mx-auto max-w-6xl">
-          <motion.div {...fadeInUp} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
-              주요 기능
-            </h2>
-            <p className="text-gray-400 text-lg">
-              체육 교사를 위해 설계된 강력한 도구
-            </p>
-          </motion.div>
+    <section id="features" className="py-20 bg-black">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold mb-4 text-white">주요 기능</h2>
+          <p className="text-xl text-gray-400">체육 교사를 위해 설계된 강력한 도구</p>
+        </div>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="whileInView"
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-8"
-          >
-            {features.map((feature, index) => (
-              <motion.button
-                key={index}
-                variants={fadeInUp}
-                onClick={() => setSelectedFeature(index)}
-                className="glass-card p-10 rounded-xl hover:scale-105 transition-transform duration-300 group text-left"
-              >
-                <div className="text-cyan-400 mb-6 group-hover:text-green-400 transition-colors">
+        <div className="grid md:grid-cols-2 gap-8">
+          {features.map((feature, index) => (
+            <div key={index} className="bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-cyan-500/50 transition-all duration-300 group">
+              {/* 기능 이미지 영역 (높이 조절 가능: h-64) */}
+              <div className="h-64 overflow-hidden relative">
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent z-10" />
+                {/* 실제 이미지가 없을 땐 회색 박스 대신 예비 이미지를 보여줌 */}
+                <img 
+                  src={feature.image} 
+                  alt={feature.title} 
+                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  onError={(e) => {e.currentTarget.src = "https://images.unsplash.com/photo-1593787406536-3676a152d913?auto=format&fit=crop&q=80"}} // 에러시 기본 이미지
+                />
+              </div>
+
+              {/* 텍스트 설명 영역 */}
+              <div className="p-8 relative z-20 -mt-10">
+                <div className="bg-gray-800 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg border border-gray-700">
                   {feature.icon}
                 </div>
-                <h3 className="text-2xl font-bold mb-3 text-white">
-                  {feature.titleKo}
-                </h3>
-                <p className="text-gray-400 text-lg">{feature.desc}</p>
-              </motion.button>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {selectedFeature !== null && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-6"
-          onClick={() => setSelectedFeature(null)}
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="glass-card rounded-2xl max-w-2xl w-full overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative">
-              <button
-                onClick={() => setSelectedFeature(null)}
-                className="absolute top-4 right-4 z-10 p-2 hover:bg-white/10 rounded-full transition-colors"
-              >
-                <X className="w-6 h-6 text-white" />
-              </button>
-
-              <div
-                className={`h-64 bg-gradient-to-br ${features[selectedFeature].color} opacity-80 flex items-center justify-center`}
-              >
-                <div className="text-white/20">
-                  {features[selectedFeature].icon}
-                </div>
-              </div>
-
-              <div className="p-8">
-                <h3 className="text-3xl font-bold mb-4 text-white">
-                  {features[selectedFeature].titleKo}
-                </h3>
-                <p className="text-gray-300 text-lg leading-relaxed mb-6">
-                  {features[selectedFeature].desc}
+                <h3 className="text-2xl font-bold text-white mb-3">{feature.title}</h3>
+                {/* 글자 크기를 text-lg(큼)로 설정했습니다 */}
+                <p className="text-lg text-gray-400 leading-relaxed">
+                  {feature.desc}
                 </p>
-                <p className="text-gray-400">
-                  {features[selectedFeature].titleKo} 기능은 체육 교사들의 실무에서 요구하는 핵심 기능으로 설계되었습니다. 학생들의 실력을 데이터 기반으로 파악하고, 효율적인 팀 편성과 피드백을 통해 수업의 질을 높입니다.
-                </p>
-                <button
-                  onClick={() => setSelectedFeature(null)}
-                  className="mt-8 px-6 py-3 bg-cyan-500/20 border border-cyan-400 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all duration-300 font-semibold"
-                >
-                  닫기
-                </button>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
