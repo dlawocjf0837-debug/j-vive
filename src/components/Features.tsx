@@ -103,7 +103,7 @@ export function Features() {
         </div>
 
         {/* 가로 스크롤 카드 섹션 */}
-        <div className="flex overflow-x-auto pb-8 gap-6 snap-x hide-scrollbar px-4 md:justify-center">
+        <div className="flex overflow-x-auto pb-12 gap-8 snap-x hide-scrollbar px-8 md:justify-center">
           {solutions.map((item) => (
             <motion.div
               key={item.id}
