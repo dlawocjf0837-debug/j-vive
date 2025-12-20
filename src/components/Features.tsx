@@ -102,49 +102,46 @@ export function Features() {
           </p>
         </div>
 
-       {/* 가로 스크롤 카드 섹션 */}
-        <div className="flex overflow-x-auto pb-12 gap-6 hide-scrollbar px-6 -mx-6">
-          
-          {/* 1. [왼쪽 경호원] 시작 부분 공간 확보 (필수!) */}
-          <div className="w-10 shrink-0" />
-
-          {solutions.map((item, index) => (
+       {/* 가로 스크롤 대신 시원하게 다 보여주는 그리드 섹션 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto px-6">
+          {solutions.map((item) => (
             <motion.div
               key={item.id}
               onClick={() => setSelectedId(item.id)}
-              /* 2. last:mr-8이나 ml-6 같은 거 다 지우고 깔끔하게! */
-              className={`min-w-[280px] md:min-w-[380px] bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group ${
+              className={`bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group transition-all duration-300 ${
                 item.tags.includes('개발중') || item.tags.includes('준비중') 
                   ? 'border-yellow-500/30 hover:border-yellow-400' 
                   : 'border-gray-800 hover:border-cyan-500/50'
               }`}
-              whileHover={{ y: -5 }}
-              transition={{ duration: 0.2 }}
+              whileHover={{ y: -8 }}
             >
+              {/* 이미지 영역 */}
               <div className="h-56 overflow-hidden relative">
-                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent z-10" />
-                 <img 
-                   src={item.images[0]} 
-                   alt={item.title} 
-                   className={`w-full h-full object-cover transform transition-transform duration-500 ${
-                      item.tags.includes('개발중') ? '' : 'group-hover:scale-105'
-                   }`}
-                   onError={(e) => {
-                     e.currentTarget.style.display = 'none';
-                     e.currentTarget.parentElement.style.backgroundColor = '#1f2937';
-                   }}
-                 />
-                 
-                 {(item.tags.includes('개발중') || item.tags.includes('준비중')) && (
-                   <div className="absolute top-4 right-4 bg-yellow-400 text-black font-bold px-3 py-1 rounded-full text-sm z-20 flex items-center gap-1 shadow-lg">
-                     <Construction className="w-4 h-4" />
-                     준비중
-                   </div>
-                 )}
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent z-10" />
+                <img 
+                  src={item.images[0]} 
+                  alt={item.title} 
+                  className={`w-full h-full object-cover transform transition-transform duration-500 ${
+                     item.tags.includes('개발중') ? '' : 'group-hover:scale-105'
+                  }`}
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    e.currentTarget.parentElement.style.backgroundColor = '#1f2937';
+                  }}
+                />
+                
+                {/* 준비중 뱃지 */}
+                {(item.tags.includes('개발중') || item.tags.includes('준비중')) && (
+                  <div className="absolute top-4 right-4 bg-yellow-400 text-black font-bold px-3 py-1 rounded-full text-sm z-20 flex items-center gap-1 shadow-lg">
+                    <Construction className="w-4 h-4" />
+                    준비중
+                  </div>
+                )}
               </div>
               
+              {/* 텍스트 영역 */}
               <div className="p-8 relative z-20">
-                <div className="flex items-center gap-3 mb-4">
+                <div className="flex items-center gap-4 mb-4">
                   <div className={`p-2 rounded-xl ${
                     item.tags.includes('개발중') ? 'bg-yellow-400/10 text-yellow-400' : 'bg-gray-800 text-cyan-400'
                   }`}>
@@ -152,16 +149,12 @@ export function Features() {
                   </div>
                   <h3 className="text-2xl font-bold text-white">{item.title}</h3>
                 </div>
-                <p className="text-gray-400 text-base">{item.shortDesc}</p>
+                <p className="text-gray-400 text-lg">{item.shortDesc}</p>
               </div>
             </motion.div>
           ))}
-
-          {/* 3. [오른쪽 경호원] 끝 부분 공간 확보 (필수!) */}
-          <div className="w-10 shrink-0" />
-
         </div>
-
+        
         {/* 팝업 (갤러리 포함) */}
         <AnimatePresence>
           {selectedId && selectedItem && (
