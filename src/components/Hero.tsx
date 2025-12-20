@@ -54,7 +54,7 @@ export function Hero({ onDemoClick }: HeroProps) {
             J-IVE 체험판
           </button>
           <a
-            href="https://forms.google.com/demo-request"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdZ3BrmCN-T2XNe3cAK_mlGRTRtj8WCvFKb9lWUDcW-zMobyw/viewform?usp=header"
             target="_blank"
             rel="noopener noreferrer"
             className="px-8 py-4 bg-transparent border-2 border-green-400 text-green-400 rounded-lg font-semibold hover:bg-green-400/10 transition-all duration-300 neon-button-green text-lg flex items-center justify-center gap-2"
