@@ -48,7 +48,7 @@ export function About() {
                 </li>
                 <li className="flex items-center gap-3">
                   <BookOpen className="w-5 h-5 text-cyan-400" />
-                  <span>2025 국제 교류 수업 진행(인도네시아)>>spann
+                  <span>2025 국제 교류 수업 진행(인도네시아)</span>
                 </li>
                   <li className="flex items-center gap-3">
                   <Award className="w-5 h-5 text-cyan-400" />
