@@ -1,38 +1,76 @@
-import { motion } from 'framer-motion';
-import { Activity } from 'lucide-react';
+import React from 'react';
+import { User, GraduationCap, Award, BookOpen } from 'lucide-react';
 
 export function About() {
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
-    transition: { duration: 0.6 },
-  };
-
   return (
-    <section className="py-24 px-6 bg-gradient-to-b from-transparent via-cyan-500/3 to-transparent">
-      <motion.div
-        {...fadeInUp}
-        className="container mx-auto max-w-4xl text-center"
-      >
-        <div className="glass-card p-12 md:p-16 rounded-2xl">
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="w-24 h-24 mx-auto mb-8 rounded-full bg-gradient-to-br from-cyan-500 to-green-500 flex items-center justify-center"
-          >
-            <Activity className="w-12 h-12 text-black" />
-          </motion.div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
-            개발자 소개
-          </h2>
-          <p className="text-gray-300 leading-relaxed text-lg">
-            현직 체육 교사가 직접 개발했습니다. 수업 현장의 목소리를 담아, 선생님들의 업무는 줄이고 학생들의 참여는 높입니다.
-          </p>
+    <section id="about" className="py-20 bg-black">
+      <div className="container mx-auto px-6">
+        <div className="max-w-4xl mx-auto bg-gray-900/50 rounded-3xl p-8 border border-gray-800 backdrop-blur-sm">
+          
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-white mb-2">👨‍🏫 개발자 소개</h2>
+            <p className="text-cyan-400 font-semibold">"현장 교사가 만들면 다릅니다"</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            {/* 왼쪽: 프로필 사진 영역 (사진 없으면 아이콘 유지) */}
+            <div className="flex justify-center">
+              <div className="w-48 h-48 bg-gray-800 rounded-full flex items-center justify-center border-4 border-cyan-500/30 overflow-hidden">
+                 {/* 선생님 사진이 있다면 아래 img 태그 주석을 풀고 사용하세요 */}
+                 {/* <img src="/선생님사진.jpg" alt="임재철 선생님" className="w-full h-full object-cover" /> */}
+                 <User className="w-24 h-24 text-gray-400" />
+              </div>
+            </div>
+
+            {/* 오른쪽: 상세 이력 */}
+            <div className="space-y-6 text-gray-300">
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-1">임재철 (JCT) 선생님</h3>
+                <p className="text-sm text-gray-500">체육교육 전문가 / 에듀테크 개발자</p>
+              </div>
+
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <GraduationCap className="w-5 h-5 text-cyan-400" />
+                  <span>현) 힌국교원대학교 교육대학원 재학 (AI 융합교육 전공)</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <User className="w-5 h-5 text-cyan-400" />
+                  <span>현) 중원중학교 체육교사 (경력 3년차(2025기준), 2021~)</span>
+                </li>
+                 <li className="flex items-center gap-3">
+                  <User className="w-5 h-5 text-cyan-400" />
+                  <span>현) 2025년 AI 선도교사단 </span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Award className="w-5 h-5 text-cyan-400" />
+                  <span>2025 북부 에듀테크 박람회 부스 운영</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <BookOpen className="w-5 h-5 text-cyan-400" />
+                  <span>2025 국제 교류 수업 진행(인도네시아)>>spann
+                </li>
+                  <li className="flex items-center gap-3">
+                  <Award className="w-5 h-5 text-cyan-400" />
+                  <span>2025 AI 에듀테크 선도교사단과 함꼐하는 성과전시</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Award className="w-5 h-5 text-cyan-400" />
+                  <span>2025 1권역 수업평가나눔단 한마당 부스 운영</span>
+                </li>
+                  <li className="flex items-center gap-3">
+                  <Award className="w-5 h-5 text-cyan-400" />
+                  <span>2025 수업스토리 공모전 참여, 국제 공동수업 영상 전시자료 제출</span>
+                </li>
+                  <li className="flex items-center gap-3">
+                  <Award className="w-5 h-5 text-cyan-400" />
+                  <span>2025 융합체육연구회 동계 세미나 사례 발표</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
