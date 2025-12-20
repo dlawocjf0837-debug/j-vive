@@ -19,8 +19,16 @@ export function Hero({ onDemoClick }: HeroProps) {
           transition={{ duration: 0.8 }}
         >
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 neon-text-cyan leading-tight">
-            데이터로 증명하는<br />스마트 배구 수업
-          </h1>
+            데이터로 디자인하는 <br />
+  <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+    스마트 배구 & 스포츠 이벤트
+  </span>
+</h1>
+
+<p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+  AI 팀 빌딩부터 체육대회 대진표, 실시간 점수 기록까지.<br/>
+  체육 교사의 모든 업무를 데이터로 혁신합니다.
+</p>
         </motion.div>
 
         <motion.p
