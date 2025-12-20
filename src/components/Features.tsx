@@ -103,17 +103,17 @@ export function Features() {
         </div>
 
        {/* 가로 스크롤 카드 섹션 */}
-        <div className="flex overflow-x-auto pb-12 gap-8 snap-x hide-scrollbar -mx-6 px-6">
+        <div className="flex overflow-x-auto pb-12 gap-6 hide-scrollbar px-6 -mx-6">
           
           {/* 1. [왼쪽 경호원] 시작 부분 공간 확보 (필수!) */}
-          <div className="w-4 shrink-0" />
+          <div className="w-10 shrink-0" />
 
           {solutions.map((item, index) => (
             <motion.div
               key={item.id}
               onClick={() => setSelectedId(item.id)}
               /* 2. last:mr-8이나 ml-6 같은 거 다 지우고 깔끔하게! */
-              className={`min-w-[320px] md:min-w-[380px] bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group snap-center ${
+              className={`min-w-[280px] md:min-w-[380px] bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group ${
                 item.tags.includes('개발중') || item.tags.includes('준비중') 
                   ? 'border-yellow-500/30 hover:border-yellow-400' 
                   : 'border-gray-800 hover:border-cyan-500/50'
@@ -158,7 +158,7 @@ export function Features() {
           ))}
 
           {/* 3. [오른쪽 경호원] 끝 부분 공간 확보 (필수!) */}
-          <div className="w-4 shrink-0" />
+          <div className="w-10 shrink-0" />
 
         </div>
 
