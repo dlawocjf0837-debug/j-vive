@@ -103,10 +103,10 @@ export function Features() {
         </div>
 
        {/* 가로 스크롤 카드 섹션 */}
-        <div className="flex overflow-x-auto pb-12 gap-8 snap-x hide-scrollbar px-6 -mx-6">
+        <div className="flex overflow-x-auto pb-12 gap-8 snap-x hide-scrollbar -mx-6 px-6">
           
           {/* 1. [왼쪽 경호원] 시작 부분 공간 확보 (필수!) */}
-          <div className="w-16 shrink-0" />
+          <div className="w-4 shrink-0" />
 
           {solutions.map((item, index) => (
             <motion.div
@@ -158,7 +158,7 @@ export function Features() {
           ))}
 
           {/* 3. [오른쪽 경호원] 끝 부분 공간 확보 (필수!) */}
-          <div className="w-16 shrink-0" />
+          <div className="w-4 shrink-0" />
 
         </div>
 
