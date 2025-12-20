@@ -110,8 +110,8 @@ export function Features() {
               onClick={() => setSelectedId(item.id)}
               className={`bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group transition-all duration-300 ${
                 item.tags.includes('개발중') || item.tags.includes('준비중') 
-                  ? 'border-yellow-500/30 hover:border-yellow-400' 
-                  : 'border-gray-800 hover:border-cyan-500/50'
+                  ? 'border-yellow-500/30' 
+                  : 'border-gray-800'
               }`}
               whileHover={{ y: -8 }}
             >
