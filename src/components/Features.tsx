@@ -108,7 +108,7 @@ export function Features() {
             <motion.div
               key={item.id}
               onClick={() => setSelectedId(item.id)}
-              className={`min-w-[320px] md:min-w-[380px] bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group snap-center ${
+              className={`min-w-[320px] md:min-w-[380px] bg-gray-900 rounded-3xl overflow-hidden cursor-pointer border relative group snap-center last:mr-8 ${
                 item.tags.includes('개발중') || item.tags.includes('준비중') 
                   ? 'border-yellow-500/30 hover:border-yellow-400' 
                   : 'border-gray-800 hover:border-cyan-500/50'
