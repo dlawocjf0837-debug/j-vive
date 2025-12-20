@@ -103,7 +103,7 @@ export function Features() {
         </div>
 
        {/* 가로 스크롤 카드 섹션 */}
-        <div className="flex overflow-x-auto pb-12 gap-8 snap-x hide-scrollbar -mx-[50vw] px-[50vw] w-[200vw] relative left-1/2 -translate-x-1/2">
+        <div className="flex overflow-x-auto pb-12 gap-8 snap-x hide-scrollbar px-6 -mx-6">
           
           {/* 1. [왼쪽 경호원] 시작 부분 공간 확보 (필수!) */}
           <div className="w-16 shrink-0" />
