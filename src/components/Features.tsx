@@ -153,6 +153,7 @@ export function Features() {
               </div>
             </motion.div>
           ))}
+          <div className="w-8 shrink-0" />
         </div>
 
         {/* 팝업 (갤러리 포함) */}
